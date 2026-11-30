@@ -1,0 +1,7 @@
+.gradle/
+.kotlin/
+build/
+app.log
+*.cmd
+pgtest/
+.run/

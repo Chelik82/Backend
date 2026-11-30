@@ -2,9 +2,11 @@ package ru.nto.team
 
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.time.format.ResolverStyle
 
 object RequestValidation {
-    private val DATE_TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
+    private val DATE_TIME_FORMAT: DateTimeFormatter =
+        DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss").withResolverStyle(ResolverStyle.STRICT)
     private val PHONE_PATTERN = Regex("^\\+7[0-9]{10}$")
 
     fun parseDateTime(value: String): LocalDateTime? {
